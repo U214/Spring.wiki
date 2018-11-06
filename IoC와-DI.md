@@ -19,15 +19,15 @@ BeanFactory : IoC 기능을 정의하는 가장 기본적인 컨테이너. 지�
 <br>
 
 ## 스프링에서 지원하는 IoC
-* Dependency Lookup (DL) : 컨테이너에 생성되어있는 객체를 검색해서 가져오는 방법<br>
+- Dependency Lookup (DL) : 컨테이너에 생성되어있는 객체를 검색해서 가져오는 방법<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(코드 수정 필요)<br>
 ```java
 AbstractApplicationContext factory = new GenericXmlApplicationContext("applicationContext.xml"); 
 TV tv = (TV)factory.getBean("tv");
 ```
-* **Dependency Injection (DI)** : 컨테이너가 설정 파일에 등록된 정보를 바탕으로 객체간의<br>
+- **Dependency Injection (DI)** : 컨테이너가 설정 파일에 등록된 정보를 바탕으로 객체간의<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;의존 관계를 처리해주는 방법<br><br>
-    * 생성자 인젝션
+/ 생성자 인젝션
 
 ```java
 // SamsungTV.java
@@ -45,9 +45,10 @@ public class SamsungTV implements TV {
     <constructor-arg ref="sony"/>
 </bean>
 <bean id="sony" class="my.SonySpeaker"/>
-```  
-    * 세터 인젝션
-
+```
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 세터 인젝션   
+   
 ```java
 // SamsungTV.java
 public class SamsungTV implements TV {   
