@@ -35,6 +35,7 @@ public class SamsungTV implements TV {
 
     public SamsungTV(Speaker speaker) {  
         this.speaker = speaker;
+    }
 }
 ```
 ```xml
@@ -43,4 +44,28 @@ public class SamsungTV implements TV {
     <constructor-arg ref="sony"/>
 </bean>
 <bean id="sony" class="my.SonySpeaker"/>
+```
+    * 세터 인젝션
+
+```java
+// SamsungTV.java
+public class SamsungTV implements TV {   
+    private Speaker speaker;
+
+    public SamsungTV() { }
+
+    public void setSpeaker(Speaker speaker) {  
+        this.speaker = speaker;
+    }
+}
+```
+```xml
+// applicationContext.xml
+<bean id="sony" class="my.SonySpeaker"/>
+<!-- 방법1 -->
+<bean id="tv" class="my.SamsungTV">
+    <property name="speaker" ref="sony"/>
+</bean>
+<!-- 방법2(p 네임스페이스 사용) -->
+<bean id="tv" class="my.SamsungTV" p:speaker-ref="sony"/>
 ```
