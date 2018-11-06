@@ -1,0 +1,18 @@
+## AOP(Aspect-Oriented Programming - 관점지향프로그래밍)
+메서드마다 공통으로 등장하는 부가적인 코드(횡단 관심)와 핵심 로직(핵심 관심)을 분리해서 관리하는 것<br>
+실제로 내가 구현하는 메서드에는 실질적인 로직으로만 이루어지므로 코드가 간결해지고 응집도가 높아진다.<br><br>
+
+![](C:\Users\U214\Desktop\aop.png)
+
+* JointPoint : 일반적인 비즈니스 메서드
+* Pointcut : JointPoint 중에서 공통 기능이 필요한 것들(필터링된 JointPoint)
+* Advice : 공통 기능 메서드
+* Weaving : Pointcut 메서드가 호출될 때 Advice가 삽입되는 과정
+* Aspect : AOP의 핵심으로 어떤 Pointcut에 어떤 Advice를 삽입할지 결정한다.  
+<br><br>
+## 어드바이스의 동작 시점
+* Before : 비즈니스 로직 실행 전
+* After : 비즈니스 로직 실행 후
+* After Returning : 비즈니스 로직이 성공적으로 리턴될 때
+* After Throwing : 비즈니스 로직이 실행 중에 예외가 발생했을 때
+* Around : 비즈니스 로직 전후 둘다
