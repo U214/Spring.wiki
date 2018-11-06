@@ -19,3 +19,44 @@
 * After Returning : 비즈니스 로직이 성공적으로 리턴될 때
 * After Throwing : 비즈니스 로직이 실행 중에 예외가 발생했을 때
 * Around : 비즈니스 로직 전후 둘다
+<br><br>
+## 스프링 AOP 설정
+* XML 설정
+```xml
+// applicationContext.xml
+<!-- 어드바이스 객체 -->
+<bean id="log" class="com.springbook.biz.common.LogAdvice"/>
+<!-- AOP 설정 부분 -->
+<aop:config>
+    <!-- 포인트컷 지정 -->
+    <aop:pointcut id="getPointcut" expression="execution(* com.springbook.biz..*Impl.get*(..))"/>
+    <!-- 애스팩트 설정 -->
+    <aop:aspect ref="log">
+        <!-- 이때 method는 어드바이스 객체의 메서드 -->
+        <aop:before pointcut-ref="getPointcut" method="printLog"/>
+    </aop:aspect>
+</aop:config>
+```
+<br>
+* 어노테이션 설정
+```xml
+// applicationContext.xml
+<aop:aspectj-autoproxy></aop:aspectj-autoproxy>
+```
+
+```java
+// LodAdvice.java
+@Service
+@Aspect
+public class LogAdvice() {
+    // 포인트컷
+    @Pointcut("execution(* com.springbook.biz..*Impl.get*(..))")
+    public void getPointcut(){ }
+
+    // 어드바이스
+    @Before("getPointcut()")
+    public void printLog() {
+        System.out.println("log");
+    }
+}
+```
