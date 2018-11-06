@@ -45,8 +45,7 @@ public class SamsungTV implements TV {
     <constructor-arg ref="sony"/>
 </bean>
 <bean id="sony" class="my.SonySpeaker"/>
-```
-<br>
+```  
     * 세터 인젝션
 
 ```java
