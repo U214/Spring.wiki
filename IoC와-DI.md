@@ -6,8 +6,8 @@ IoC는 라이브러리와 프레임워크를 떠올리면 이해하기 쉽다.<b
 사실상 프레임워크가 IoC인 것이다.<br><br>
 
 ## 스프링이 지원하는 IoC
-* Dependency Lookup (DL) : 컨테이너에 생성되어있는 객체를 검색해서 가져오는 방법
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(코드 수정 필요)
-* **Dependency Injection (DI)** : 컨테이너가 설정 파일에 등록된 정보를 바탕으로 객체간의 의존 관계를 처리해주는 방법
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(생성자 인젝션, 세터 인젝션)
+* Dependency Lookup (DL) : 컨테이너에 생성되어있는 객체를 검색해서 가져오는 방법<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(코드 수정 필요)
+* **Dependency Injection (DI)** : 컨테이너가 설정 파일에 등록된 정보를 바탕으로<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;객체간의 의존 관계를 처리해주는 방법(생성자 인젝션, 세터 인젝션)
 
