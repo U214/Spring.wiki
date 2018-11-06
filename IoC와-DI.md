@@ -71,3 +71,9 @@ public class SamsungTV implements TV {
 <!-- 방법2(p 네임스페이스 사용) -->
 <bean id="tv" class="my.SamsungTV" p:speaker-ref="sony"/>
 ```
+
+## 어노테이션 설정
+과도한 XML 설정은 내용이 방대해서 부담스럽다.<br>
+변경될 여지가 있는 객체는 XML, 그렇지 않은 것은 어노테이션으로 설정하는게 좋다.<br>
+* @Component("id") : 빈 설정
+* @Autowired : 의존해야되는 객체 설정
