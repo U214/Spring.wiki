@@ -77,3 +77,6 @@ public class SamsungTV implements TV {
 변경될 여지가 있는 객체는 XML, 그렇지 않은 것은 어노테이션으로 설정하는게 좋다.<br>
 * @Component("id") : 빈 설정
 * @Autowired : 의존해야되는 객체 설정
+* @Service : 비즈니스 로직을 처리하는 Service 클래스
+* @Repository : DAO 클래스
+* @Controller : 컨트롤러 클래스
