@@ -70,14 +70,14 @@ public class LoginController implements Controller {
 >@RequestMapping : HandlerMapping 대체. 각 URL에 해당하는 컨트롤러 메서드에 적용<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-같은 URL이더라도 http 메서드 종류에 따라 각각 다른 메서드를 지정할 수도 있다.<br>
+같은 URL이라도 http 메서드 종류에 따라 각각 다른 메서드를 지정할 수도 있다.<br>
 >@ModelAttribute : 커맨드 객체의 이름을 설정한다.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
->@ModelAttribute이 설정된 메서드는 @RequestMapping 메서드보다 먼저 호출되므로<br>
+>@ModelAttribute이 설정된 메서드는 @RequestMapping 메서드보다 먼저<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-모델에 미리 데이터를 저장하고 @RequestMapping 메서드를 거쳐서 View에서 사용할 수 있다.<br>
+호출되므로 모델에 미리 데이터를 저장하고 @RequestMapping 메서드를 거쳐서 View에서 사용할 수 있다.<br>
 ```java
 // LoingController.java
 @Controller
