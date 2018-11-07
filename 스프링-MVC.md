@@ -102,7 +102,10 @@ public class LoginController {
 <input type="text" name="id" value="${user.id}"/>
 ```
 
->@RequestParam : requsest 객체에서 커맨드 객체(VO)에 해당하지 않는 파라미터를 뽑아낼 때 사용한다.<br>
+>@RequestParam : requsest 객체에서 커맨드 객체(VO)에 해당하지 않는 파라미터를<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+뽑아낼 때 사용한다.<br>
 >@SessionAttributes : 모델에 저장되는 데이터를 세션에도 자동 저장시킨다.
 
 ```java
