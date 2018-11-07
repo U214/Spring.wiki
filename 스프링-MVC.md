@@ -11,14 +11,14 @@ DispatcherServlet은 컨트롤러들 중에서 요청 URL에 해당하는 컨트
 
 >1. 서블릿 컨테이너는 web.xml의 리스너에 등록된 ContextLoaderListener 객체를 생성한다.
 >2. ContextLoaderListener 객체는 src/main/resources/applicationContext.xml을 로딩시켜 Root 스프링 컨테이너를 구동한다.
->3. Root 스프링 컨테이너는 Service 구현 클래스나 DAO 같은 비즈니스 객체를 생성한다. <br><br>
+>3. Root 스프링 컨테이너는 Service 구현 클래스나 DAO같은 비즈니스 객체를 생성한다. <br><br>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 자식 스프링 컨테이너의 생성 과정
 
 >1. 클라이언트로부터 요청이 들어온다.
 >2. 컨테이너는 요청 URL을 파악하고 해당 서블릿 객체를 생성한다.
 >3. 그 객체가 DispatcherServlet이라면 객체는 WEB-INF/config/presentation-layer.xml을 로딩시켜 자식 스프링 컨테이너를 구동한다.
->4. 자식 스프링 컨테이너는 컨트롤러 객체들과 Handlermapping, viewResolver 객체를 생성한다.<br><br>
+>4. 자식 스프링 컨테이너는 컨트롤러 객체와 HandlerMapping, viewResolver 객체를 생성한다.<br><br>
 
 ## 스프링 MVC 설정
 * XML 설정
