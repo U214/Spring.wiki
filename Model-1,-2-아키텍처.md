@@ -14,18 +14,12 @@ Map이나 VO형태로 쓰인다.
 
 
 ## Model 1 구조
-
 ![model1](https://user-images.githubusercontent.com/31842965/48104370-95ad9700-e276-11e8-96ba-e3399e5bc968.png)
-<br>
-
 JSP에 자바 코드(컨트롤러)와 마크업 코드(뷰)가 뒤섞여있어 복잡해지지만 구조가 단순해서 단순한 프로젝트 개발에 적합하다.<br><br>
 
 
 ## Model 2 구조
-
 ![model2](https://user-images.githubusercontent.com/31842965/48104374-99411e00-e276-11e8-8f9b-727f2c7511e3.png)
-<br>
-
 모델1에서 JSP의 자바코드를 서블릿으로 분리시키면 모델2 구조가 된다.<br>
 비즈니스 로직과 뷰가 분리되므로 보기 편하고 개발할때 분업하기 쉬워졌다.<br>
 그런데 컨트롤러 하나가 모든 요청을 처리하게 되면 코드가 복잡해진다.<br> 
