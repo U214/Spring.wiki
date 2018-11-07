@@ -4,7 +4,7 @@
 DispatcherServlet은 컨트롤러들 중에서 요청 URL에 해당하는 컨트롤러를 찾아 실행시키고 필요한 뷰를 찾아 응답을 전달한다.<br><br><br>
 
 ## 스프링 MVC 과정
-![springmvc](https://user-images.githubusercontent.com/31842965/48132235-34b5ab80-e2d6-11e8-9ef8-ffc9c6834887.png)
+![springmvc](https://user-images.githubusercontent.com/31842965/48132399-bf96a600-e2d6-11e8-99ce-d34721877ebe.png)
 * 스프링 컨테이너 생성 과정
 
   / Root 스프링 컨테이너의 생성 과정
