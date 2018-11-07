@@ -18,7 +18,7 @@ DispatcherServlet은 컨트롤러들 중에서 요청 URL에 해당하는 컨트
 >1. 클라이언트로부터 요청이 들어온다.
 >2. 컨테이너는 요청 URL을 파악하고 해당 서블릿 객체를 생성한다.
 >3. 그 객체가 DispatcherServlet이라면 객체는 WEB-INF/config/presentation-layer.xml을 로딩시켜 자식 스프링 컨테이너를 구동한다.
->4. 자식 스프링 컨테이너는 컨트롤러 객체와 HandlerMapping, viewResolver 객체를 생성한다.<br><br>
+>4. 자식 스프링 컨테이너는 컨트롤러 객체와 HandlerMapping, ViewResolver 객체를 생성한다.<br><br>
 
 ## 스프링 MVC 설정
 * XML 설정
