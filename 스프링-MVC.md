@@ -1,0 +1,118 @@
+## 스프링 MVC 구조
+![springmvxsimple](https://user-images.githubusercontent.com/31842965/48123625-bb11c380-e2bd-11e8-9623-8a4bcbb65ed0.png)
+스프링은 많은 컨트롤러를 관리하기 위해 DispatcherServlet이라는 프론트 컨트롤러를 제공한다.<br>
+DispatcherServlet은 컨트롤러들 중에서 요청 URL에 해당하는 컨트롤러를 찾아 실행시키고 필요한 뷰를 찾아 응답을 전달한다.<br><br><br>
+
+## 스프링 MVC 과정
+![springmvc](https://user-images.githubusercontent.com/31842965/48126679-1e532400-e2c5-11e8-8059-d5d34aac0727.png)
+* 스프링 컨테이너 생성 과정
+
+  / Root 스프링 컨테이너의 생성 과정
+
+>1. 서블릿 컨테이너는 web.xml의 리스너에 등록된 ContextLoaderListener 객체를 생성한다.
+>2. ContextLoaderListener 객체는 src/main/resources/applicationContext.xml을 로딩시켜 Root 스프링 컨테이너를 구동한다.
+>3. Root 스프링 컨테이너는 Service 구현 클래스나 DAO 같은 비즈니스 객체를 생성한다. <br><br>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 자식 스프링 컨테이너의 생성 과정
+
+>1. 클라이언트로부터 요청이 들어온다.
+>2. 컨테이너는 요청 URL을 파악하고 해당 서블릿 객체를 생성한다.
+>3. 그 객체가 DispatcherServlet이라면 객체는 WEB-INF/config/presentation-layer.xml을 로딩시켜 자식 스프링 컨테이너를 구동한다.
+>4. 자식 스프링 컨테이너는 컨트롤러 객체들과 Handlermapping, viewResolver 객체를 생성한다.<br><br>
+
+## 스프링 MVC 설정
+* XML 설정
+```xml
+// web.xml
+<!-- DispatcherServlet 등록 -->
+<servlet>
+    <servlet-name>action</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+    <servlet-name>action</servlet-name>
+    <url-pattern>*.do</url-pattern>
+</servlet-mapping>
+```
+
+```xml
+// presentation-layer.xml
+<!-- Handlermapping 등록 -->
+<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+        <props>
+            <prop key="/login.do">login</prop>
+        </props>
+    </property>
+</bean>
+<!-- Controller 등록 -->
+<bean id="login" class="com.springbook.view.user.login.LoginController"/>
+<!-- ViewResolver 등록 -->
+<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+    <property name="prefix" value="/WEB-INF/board/"/>
+    <property name="suffix" value=".jsp"/>
+</bean>
+```
+
+```java
+// LoingController.java
+public class LoginController implements Controller {
+    @Override
+    public ModelAndView handleRequest(HttpServletRequest request, HttpServletResponse response) {
+        ...
+    }
+}
+```
+
+* 어노테이션 설정
+
+>@Controller : 컨트롤러 클래스에 적용. 이때는 POJO 형태로 인터페이스 구현하지 않는다.<br>
+>@RequestMapping : HandlerMapping 대체. 각 URL에 해당하는 컨트롤러 메서드에 적용<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+같은 URL이더라도 http 메서드 종류에 따라 각각 다른 메서드를 지정할 수도 있다.<br>
+>@ModelAttribute : 커맨드 객체의 이름을 설정한다.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+>@ModelAttribute이 설정된 메서드는 @RequestMapping 메서드보다 먼저 호출되므로<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+모델에 미리 데이터를 저장하고 @RequestMapping 메서드를 거쳐서 View에서 사용할 수 있다.<br>
+```java
+// LoingController.java
+@Controller
+public class LoginController {
+    @RequestMapping(value="/login.do", method=RequestMethod.GET)
+    public String loginView(@ModelAttribute("user") UserVO vo) {
+        // 로그인 화면
+    }
+
+    @RequestMapping(value="/login.do", method=RequestMethod.POST)
+    public String login(UserVO vo, UserDAO dao) {
+        // 로그인 후 인증 처리
+    }
+}
+```
+
+```jsp
+// login.jsp
+<input type="text" name="id" value="${user.id}"/>
+```
+
+>@RequestParam : requsest 객체에서 커맨드 객체(VO)에 해당하지 않는 파라미터를 뽑아낼 때 사용한다.<br>
+>@SessionAttributes : 모델에 저장되는 데이터를 세션에도 자동 저장시킨다.
+
+```java
+// BoardController.java
+@Controller
+@SessionAttributes("board")
+public class BoardController {
+    @RequestMapping("/getBoardList.do")
+    public String getBoardList(
+        @RequestParam(value="searchCondition", defaultValue="TITLE", required=false) 
+        String condition, BoardDAO dao, Model model) {
+        model.addAttribute("board", dao.getBoard(vo));
+        ...
+    }
+}
+```
