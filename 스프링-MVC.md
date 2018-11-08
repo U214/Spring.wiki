@@ -11,7 +11,7 @@ DispatcherServlet가 주인공이며 DispatcherServlet 중심으로 이야기가
 ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
 * ViewResolver : DispatcherServlet의 동료2.<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;ModelAndView에 담긴 뷰 이름은 논리적인데 이걸 실제 jsp이름으로 바꿔준다.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ModelAndView에 담긴 뷰 이름은 논리적인데 이걸 실제 jsp이름으로 바꿔준다.
 <br><br>
 
 ## 스프링 MVC 과정
