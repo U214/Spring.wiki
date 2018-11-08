@@ -1,7 +1,12 @@
 ## 스프링 MVC 구조
 ![springmvxsimple](https://user-images.githubusercontent.com/31842965/48123625-bb11c380-e2bd-11e8-9623-8a4bcbb65ed0.png)
-스프링은 많은 컨트롤러를 관리하기 위해 DispatcherServlet이라는 프론트 컨트롤러를 제공한다.<br>
-DispatcherServlet은 컨트롤러들 중에서 요청 URL에 해당하는 컨트롤러를 찾아 실행시키고 필요한 뷰를 찾아 응답을 전달한다.<br><br><br>
+스프링은 많은 컨트롤러를 관리하기 위해 DispatcherServlet이라는 프론트 컨트롤러를 제공한다.<br><br><br>
+
+## 스프링 MVC 등장인물
+* DispatcherServlet : 스프링 MVC의 핵심. 클라이언트의 요청을 받아 컨트롤러에게 보내고 처리된 결과를 뷰로 전달해준다.<br>
+* HandlerMapping : DispatcherServlet의 동료1. 요청 URL에 해당하는 컨트롤러를 찾아준다.
+* Controller : DispatcherServlet의 부하. 요청을 처리하는 비즈니스 로직이 있으며 결과를 ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
+* ViewResolver : DispatcherServlet의 동료2. 설정 내용을 바탕으로 최종적인 뷰 이름을 만들어준다.
 
 ## 스프링 MVC 과정
 ![springmvc](https://user-images.githubusercontent.com/31842965/48132399-bf96a600-e2d6-11e8-99ce-d34721877ebe.png)
@@ -19,6 +24,15 @@ DispatcherServlet은 컨트롤러들 중에서 요청 URL에 해당하는 컨트
 >2. 컨테이너는 요청 URL을 파악하고 해당 서블릿 객체를 생성한다.
 >3. 그 객체가 DispatcherServlet이라면 객체는 WEB-INF/config/presentation-layer.xml을 로딩시켜 자식 스프링 컨테이너를 구동한다.
 >4. 자식 스프링 컨테이너는 컨트롤러 객체와 HandlerMapping, ViewResolver 객체를 생성한다.<br><br>
+
+* 동작 과정
+>1. DispatcherServlet은 클라이언트한테 요청 URL을 받는다.
+>2. HandlerMapping 객체에 URL을 보낸다.
+>3. HandlerMapping은 받은 URL로 검색해서 해당 컨트롤러 객체를 DispatcherServlet에 보낸다.
+>4. DispatcherServlet은 받은 컨트롤러 객체를 실행시킨다.
+>5. 컨트롤러는 해당 메서드를 실행시키고 모델과 뷰의 정보가 담긴 ModelAndView 객체를 보낸다.
+>6. DispatcherServlet은 ModelAndView 객체에서 뷰 정보를 얻어내고 해당 뷰를 실행시킨다.
+>7. 뷰는 클라이언트에게 응답을 보낸다.
 
 ## 스프링 MVC 설정
 * XML 설정
