@@ -4,7 +4,7 @@
 
 ## 스프링 MVC 등장인물
 DispatcherServlet가 주인공이며 DispatcherServlet 중심으로 이야기가 펼쳐진다.<br>
-* DispatcherServlet : 클라이언트의 요청을 받아 컨트롤러에게 보내고 처리된 결과를 뷰로 전달해준다.<br>
+* DispatcherServlet : 요청을 받아 컨트롤러에게 보내고 처리된 결과를 뷰로 전달해준다.<br>
 * HandlerMapping : DispatcherServlet의 동료1. 요청 URL에 해당하는 컨트롤러를 찾아준다.
 * Controller : DispatcherServlet의 부하. 요청을 처리하는 비즈니스 로직이 있으며 결과를 ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
 * ViewResolver : DispatcherServlet의 동료2. 설정 내용을 바탕으로 최종적인 뷰 이름을 만들어준다.
