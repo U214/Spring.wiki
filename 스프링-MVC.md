@@ -32,9 +32,9 @@ ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
 * 동작 과정
 >1. DispatcherServlet은 클라이언트한테 요청 URL을 받는다.
 >2. HandlerMapping 객체에 URL을 보낸다.
->3. HandlerMapping은 받은 URL로 검색해서 해당 컨트롤러 객체를 DispatcherServlet에 보낸다.
+>3. HandlerMapping은 URL로 검색해서 나온 컨트롤러 객체를 DispatcherServlet에 보낸다.
 >4. DispatcherServlet은 받은 컨트롤러 객체를 실행시킨다.
->5. 컨트롤러는 해당 메서드를 실행시키고 모델과 뷰의 정보가 담긴 ModelAndView 객체를 보낸다.
+>5. 컨트롤러는 해당 메서드를 실행시키고 결과를 보낸다.
 >6. DispatcherServlet은 ModelAndView 객체에서 뷰 정보를 얻어내고 해당 뷰를 실행시킨다.
 >7. 뷰는 클라이언트에게 응답을 보낸다.
 
