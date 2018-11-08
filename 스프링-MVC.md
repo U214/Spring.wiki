@@ -1,6 +1,6 @@
 ## 스프링 MVC 구조
 ![springmvxsimple](https://user-images.githubusercontent.com/31842965/48123625-bb11c380-e2bd-11e8-9623-8a4bcbb65ed0.png)
-스프링은 많은 컨트롤러를 관리하기 위해 DispatcherServlet이라는 프론트 컨트롤러를 제공한다.<br><br><br>
+스프링은 많은 컨트롤러를 관리하기 위해 DispatcherServlet이라는 프론트 컨트롤러를 제공한다.<br><br>
 
 ## 스프링 MVC 등장인물
 DispatcherServlet가 주인공이며 DispatcherServlet 중심으로 이야기가 펼쳐진다.<br>
@@ -10,6 +10,7 @@ DispatcherServlet가 주인공이며 DispatcherServlet 중심으로 이야기가
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
 * ViewResolver : DispatcherServlet의 동료2. 설정을 바탕으로 최종적인 뷰 이름을 만들어준다.
+<br><br>
 
 ## 스프링 MVC 과정
 ![springmvc](https://user-images.githubusercontent.com/31842965/48132399-bf96a600-e2d6-11e8-99ce-d34721877ebe.png)
