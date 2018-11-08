@@ -9,7 +9,7 @@ DispatcherServlet가 주인공이며 DispatcherServlet 중심으로 이야기가
 * Controller : DispatcherServlet의 부하. 요청을 처리하는 비즈니스 로직이 있으며 결과를<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
-* ViewResolver : DispatcherServlet의 동료2. 설정을 바탕으로 최종적인 뷰 이름을 만들어준다.
+* ViewResolver : DispatcherServlet의 동료2. ModelAndView에 담긴 뷰 이름은 논리적인데 이걸 실제 jsp이름으로 바꿔준다.
 <br><br>
 
 ## 스프링 MVC 과정
