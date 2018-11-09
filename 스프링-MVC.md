@@ -6,12 +6,8 @@
 DispatcherServlet가 주인공이며 DispatcherServlet 중심으로 이야기가 펼쳐진다.<br>
 * DispatcherServlet : 요청을 받아 컨트롤러에게 보내고 처리된 결과를 뷰로 전달해준다.<br>
 * HandlerMapping : DispatcherServlet의 동료1. 요청 URL에 해당하는 컨트롤러를 찾아준다.
-* Controller : DispatcherServlet의 부하. 요청을 처리하는 비즈니스 로직이 있으며 결과를<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
-* ViewResolver : DispatcherServlet의 동료2.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ModelAndView에 담긴 뷰 이름은 논리적인데 이걸 실제 jsp이름으로 바꿔준다.
+* Controller : DispatcherServlet의 부하. 요청을 처리하는 비즈니스 로직이 있으며 결과를 ModelAndView 객체에 잘 정리해서 DispatcherServlet에 보낸다.
+* ViewResolver : DispatcherServlet의 동료2. ModelAndView에 담긴 뷰 이름은 논리적인데 이걸 실제 jsp이름으로 바꿔준다.
 <br><br>
 
 ## 스프링 MVC 과정
@@ -87,21 +83,11 @@ public class LoginController implements Controller {
 * 어노테이션 설정
 
 >@Controller : 컨트롤러 클래스에 적용. 이때는 POJO 형태로 인터페이스 구현하지 않는다.<br>
->@RequestMapping : HandlerMapping 대체. 각 URL에 해당하는 컨트롤러 메서드에 적용<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+>@RequestMapping : 각 URL에 해당하는 컨트롤러 메서드에 적용(HandlerMapping)<br>
 같은 URL은 http 메서드 종류에 따라 각각 다른 메서드를 지정할 수도 있다.<br>
 >@ModelAttribute : 커맨드 객체의 이름을 설정한다.<br>
 (커맨드 객체 : 컨트롤러 메서드의 인자로 받는 VO객체. 컨테이너가 알아서 VO 객체를 생성하고 입력값을 셋팅해서 넘겨준다)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
->@ModelAttribute이 설정된 메서드는 @RequestMapping 메서드보다 먼저<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-호출되므로 모델에 미리 데이터를 저장하고 @RequestMapping 메서드를<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-거쳐서 View에서 사용할 수 있다.<br>
+>@ModelAttribute이 설정된 메서드는 @RequestMapping 메서드보다 먼저 호출되므로 모델에 미리 데이터를 저장하고 @RequestMapping 메서드를 거쳐서 View에서 사용할 수 있다.<br>
 ```java
 // LoingController.java
 @Controller
@@ -123,10 +109,7 @@ public class LoginController {
 <input type="text" name="id" value="${user.id}"/>
 ```
 
->@RequestParam : requsest 객체에서 커맨드 객체(VO)에 해당하지 않는 파라미터를<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-뽑아낼 때 사용한다.<br>
+>@RequestParam : requsest 객체에서 커맨드 객체(VO)에 해당하지 않는 파라미터를 뽑아낼 때 사용한다.<br>
 >@SessionAttributes : 모델에 저장되는 데이터를 세션에도 자동 저장시킨다.
 
 ```java
